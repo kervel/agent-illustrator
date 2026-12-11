@@ -617,6 +617,16 @@ boxes, rows and labels: on a line it is an error that points to these.
 
 ### Text and numbers
 
+A line of text on its own is the `text` element: the content comes before the
+id, then modifiers. Place it like any shape.
+```
+text "Requests per second" note [font_size: 14, align: start, width: 300]
+constrain note.left = chart.left
+constrain note.top = chart.bottom + 8
+```
+(`text note [label: "..."]` makes no text.) Text on a shape is its `label:`.
+Changing words during a scene:
+
 ```
 transform cap [label: "Approved by Ben", swap: roll | fade | cut]
 count total [to: 14900, format: "€ {:,}"]     // {} {:,} {:.1} {:,.2}
