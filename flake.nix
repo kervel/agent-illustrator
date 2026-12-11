@@ -10,7 +10,7 @@
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = nixpkgs.legacyPackages.${system};
-        version = "0.2.55";
+        version = "0.2.56";
 
         # Map Nix system to GitHub release artifact name
         artifactName = {
@@ -20,12 +20,12 @@
           "aarch64-darwin" = "agent-illustrator-macos-aarch64";
         }.${system} or (throw "Unsupported system: ${system}");
 
-        # Hashes for v0.2.55 release binaries
+        # Hashes for v0.2.56 release binaries
         artifactHash = {
-          "x86_64-linux" = "sha256-gS28ZJR1xwNWmutqfDGzK+ajvICSIE0FtxzkP896afc=";
-          "aarch64-linux" = "sha256-wWufkT43tVmb09yY3XB6Eh4v7P30Y8uxaMy1jvnxoac=";
-          "x86_64-darwin" = "sha256-x4NRpEC5FLfmo/Du/OF/h0VqcPyxnQ2UujCj10j41Mc=";
-          "aarch64-darwin" = "sha256-/Nh0J5UZezNbh2ewglS6mgaC5ZmNGebUrmMkEes4jY4=";
+          "x86_64-linux" = "sha256-PC/s7BxHfGghPE0wFk1tcpobUTPvorLM8Fyi8Cqrx5E=";
+          "aarch64-linux" = "sha256-W3OzZlwJ9zCbD3B8lwrozGjI0Zb628JyFIbwRHN3NBk=";
+          "x86_64-darwin" = "sha256-FQR9IkTWsvmFxpXQiUr/HjTkV1eQM064ciNUZW8Q9dk=";
+          "aarch64-darwin" = "sha256-IEbfKQqpBks3M2q/idSJcQY3wqaHjJoHKS7KtxMByr0=";
         }.${system} or (throw "Unsupported system: ${system}");
 
       in
