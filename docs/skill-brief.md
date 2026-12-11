@@ -1,13 +1,11 @@
 # Agent Illustrator — the short version
 
 > **Write idiomatic AIL:** layout primitives (`row`, `col`, `grid`, `stack`) and
-> constraints between elements. Avoid fixed coordinates or you get stuck sooner
-> or later; pin one only where something must sit exactly there.
+> constraints between elements. Avoid fixed coordinates; pin one only where
+> something must sit exactly there.
 
-AIL describes a picture by meaning; the engine does layout, animation,
-checking and rendering. This page is enough for most tasks. Details:
-`agent-illustrator --doc <topic>`; full guides: `--skill`
-and `--skill-animation`.
+Details: `agent-illustrator --doc <topic>`; full guides: `--skill` and
+`--skill-animation`.
 
 ## The loop (do every step, every time)
 
@@ -76,6 +74,8 @@ keyframe "clone" {
   `padding:`. Use constraints for relations:
   `constrain card.left = file.right + 70`,
   `constrain cap.center_y = midpoint(a.bottom, b.top)`.
+- Free text is an element: `text "Requests/s" note [font_size: 14]` (content
+  before the id). `--doc text`.
 - `template "x" (param: default) { ... }` makes a component. Parts are `inst.part`.
   Set one part per instance with `machine anna [hist.appears: later]`.
 - `point hub` is an invisible anchor. `clip: bg` draws a part inside its frame.
